@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Fuente del banner. Para regenerar docs/img/banner.png:
+     msedge --headless --screenshot=docs\img\banner.png --window-size=1280,400 docs\banner.html
+     (?social en la URL = 1280x640 para la vista previa de GitHub) -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:400px;overflow:hidden;background:#0a0e14;font-family:"Cascadia Mono",Consolas,monospace}
+body.social{height:640px}
+.wrap{position:relative;width:100%;height:100%;overflow:hidden;
+ background:radial-gradient(ellipse 60% 90% at 78% 55%,rgba(0,229,255,.10),transparent 70%),radial-gradient(ellipse 50% 80% at 10% 30%,rgba(0,255,156,.08),transparent 70%),#0a0e14}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(19,50,74,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(19,50,74,.55) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 4px)}
+svg{position:absolute;right:0;bottom:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.txt{z-index:2;position:absolute;left:72px;top:50%;transform:translateY(-50%)}
+.tag{color:#4fa3c7;font-size:15px;letter-spacing:.32em;margin-bottom:14px}
+.tag b{color:#00ff9c;font-weight:400}
+h1{margin:0;font-size:84px;line-height:1;color:#00ff9c;letter-spacing:.03em;text-shadow:0 0 22px rgba(0,255,156,.45)}
+h1 span{color:#00e5ff;text-shadow:0 0 22px rgba(0,229,255,.5)}
+p{margin:18px 0 0;color:#c8ffe9;font-size:22px;font-family:"Segoe UI",system-ui,sans-serif;max-width:640px;line-height:1.45}
+.chips{margin-top:24px;display:flex;gap:10px}
+.chips i{font-style:normal;font-size:13px;color:#00e5ff;border:1px solid #13324a;background:rgba(15,22,32,.85);padding:6px 11px;border-radius:4px}
+.hud{z-index:2;position:absolute;right:56px;top:46px;display:flex;gap:12px}
+.k{border:1px solid #13324a;background:rgba(15,22,32,.9);padding:10px 14px;border-radius:6px;min-width:112px}
+.k small{display:block;color:#4fa3c7;font-size:11px}.k b{font-size:26px;color:#00ff9c}.k b.w{color:#ffd23f}.k b.c{color:#00e5ff}
+</style></head><body><div class="wrap">
+<div class="grid"></div>
+<svg id="g" width="760" height="400" viewBox="0 0 760 400"></svg>
+<div class="hud">
+ <div class="k"><small>FPS</small><b>164.8</b></div>
+ <div class="k"><small>1% LOW</small><b class="w">118.2</b></div>
+ <div class="k"><small>GPU BUSY</small><b class="c">5.9 ms</b></div>
+</div>
+<div class="txt">
+ <div class="tag">&gt; GAME PERFORMANCE <b>LOGGER</b> · <b>DEBUGGER</b></div>
+ <h1>GV<span>//</span>OPTIMIZER</h1>
+ <p>FPS, frametimes, stutter, shaders, CPU/GPU bottlenecks and VRAM. Every hitch explained, with fixes from real games.</p>
+ <div class="chips"><i>PresentMon</i><i>Unity · Godot · Unreal</i><i>8 languages</i><i>Windows</i></div>
+</div>
+<div class="scan"></div>
+</div>
+<script>
+const social=location.search.includes('social');if(social){document.body.classList.add('social')}
+const H=social?640:400,svg=document.getElementById('g');svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 760 ${H}`);
+let s=7,rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const base=H*0.80,pts=[],n=190;
+for(let i=0;i<n;i++){const x=i*4;let y=base+(rnd()-.5)*10;if([38,39,97,151].includes(i))y=base-(i===97?H*.5:H*.28)+rnd()*8;if(i===98||i===40)y=base-H*.08;pts.push([x,y])}
+const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+svg.innerHTML=`<defs><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e5ff" stop-opacity=".28"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#0a0e14"/><stop offset=".25" stop-color="#0a0e14" stop-opacity="0"/></linearGradient>
+<filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<line x1="0" x2="760" y1="${base-6}" y2="${base-6}" stroke="#00ff9c" stroke-dasharray="6 6" opacity=".6"/>
+<line x1="0" x2="760" y1="${base-H*.2}" y2="${base-H*.2}" stroke="#ff3d6e" stroke-dasharray="6 6" opacity=".45"/>
+<path d="${d} L 760 ${H} L 0 ${H} Z" fill="url(#f)"/>
+<path d="${d}" fill="none" stroke="#00e5ff" stroke-width="2.2" filter="url(#gl)"/>
+${pts.filter(p=>p[1]<base-H*.2).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ff3d6e" filter="url(#gl)"/>`).join('')}
+<text x="${97*4+10}" y="${base-H*.5+6}" fill="#ff3d6e" font-size="13" font-family="Consolas,monospace">HITCH 48 ms · shader compile</text>`;
+</script></body></html>

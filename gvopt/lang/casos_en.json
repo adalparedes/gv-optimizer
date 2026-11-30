@@ -1,0 +1,292 @@
+{
+  "tlou1-shaders-2023": {
+    "juego": "The Last of Us Part I (PC)",
+    "motor": "In-house (Naughty Dog)",
+    "sintoma": "At PC launch the game spent a long time 'building shaders' on first run, with crashes and stutter if you played before it finished. On AMD some shaders took extremely long to load.",
+    "causa": "The game compiles all its shaders for your GPU and driver on first launch, and the process was slow and CPU-heavy.",
+    "solucion": "Patch 1.0.5.0 (May 2023) reduced shader build times and improved CPU performance and load times on AMD. AMD released the Adrenalin 23.4.3 driver with a fix for the long compilation in this game. The patch forces a one-time shader rebuild.",
+    "antes_despues": "No official numbers: Naughty Dog did not publish how much the compile time dropped.",
+    "lecciones": "If a game compiles shaders at startup, let it finish. After patches or new drivers it compiles again: it is not your fault.",
+    "fuentes": ["Naughty Dog — The Last of Us Part I v1.0.5.0 PC patch notes", "Wccftech — Patch 1.0.5 reduces shader build times", "HotHardware — Patch and AMD 23.4.3 / NVIDIA 531.79 drivers"]
+  },
+  "tlou1-vram-8gb-2023": {
+    "juego": "The Last of Us Part I (PC) — 8 GB VRAM test",
+    "motor": "In-house (Naughty Dog)",
+    "sintoma": "On 8 GB cards, heavy stutter and a very low 1% low with Ultra textures, even when the average FPS looked acceptable.",
+    "causa": "On Ultra the game used more than 12 GB of VRAM even at 1080p; when it did not fit, data spilled into system RAM over PCIe.",
+    "solucion": "Lower texture quality so usage fits in VRAM. Patch 1.0.5.0 also improved the Low and Medium texture presets, so lowering them looked less bad.",
+    "antes_despues": "Hardware Unboxed (via TechSpot), 1440p Ultra: RX 6800 (16 GB) averaged 77 FPS versus 56 FPS on the RTX 3070 (8 GB). In one demanding scene the 1% low was ~20 FPS on the RTX 3070 versus ~80 on the RX 6800. Gap between 1% low and average: 25% on the RX 6800 and 46% on the RTX 3070.",
+    "lecciones": "Your RX 7600 has 8 GB: if GV Optimizer shows VRAM above ~7 GB together with stutter, lower textures before anything else.",
+    "fuentes": ["TechSpot (Hardware Unboxed) — 8 GB vs 16 GB VRAM", "TechSpot — The Last of Us Part I GPU Benchmark"]
+  },
+  "elden-ring-stutter-2022": {
+    "motor": "In-house (FromSoftware)",
+    "sintoma": "Frequent stutter at PC launch, even on powerful systems, when seeing effects or areas for the first time and when crossing loading zones.",
+    "causa": "Shader compilation during gameplay (DX12) and, separately, area-loading hitches. Valve told Digital Foundry that pipeline compilation did not explain most of the big hitches they saw.",
+    "solucion": "The day-one patch added a shader cache that reduced compilation stutter, but not the area-loading hitches. Playing longer filled the cache and the stutter decreased.",
+    "antes_despues": "No numbers: sources describe a qualitative improvement and stutter still present months later.",
+    "lecciones": "There are two different kinds of stutter in the same game: shader stutter disappears on repeat, area-loading stutter does not.",
+    "fuentes": ["PC Gamer — Day-one patch fixed the worst stutter, but some persists", "PC Gamer — Valve on Elden Ring on Steam Deck (shader cache)", "PC Gamer — 2 months in, the issues remain"]
+  },
+  "elden-ring-60fps-2022": {
+    "juego": "Elden Ring — 60 FPS cap",
+    "motor": "In-house (FromSoftware)",
+    "sintoma": "The game never goes above 60 FPS on PC even when the GPU has headroom; on a 165 Hz monitor it feels less smooth.",
+    "causa": "A 60 FPS cap imposed by the game (it forces 60 Hz with V-Sync). Forums say the logic is tied to FPS, but FromSoftware has not confirmed it.",
+    "solucion": "No official fix. There are mods that remove the cap (PC Gamer tested ~90 FPS), with ban risk online and possible logic glitches.",
+    "antes_despues": "Fixed at 60 FPS; with a mod ~90 FPS in PC Gamer's test (no stability data).",
+    "lecciones": "If GV Optimizer shows FPS locked at 60 and the GPU is not maxed out, the cap comes from the game: better hardware will not help.",
+    "fuentes": ["PC Gamer — Elden Ring will have a maximum framerate of 60 fps on PC", "PC Gamer — This mod unlocks the 60 fps cap (at your own risk)", "ComputerBase — Benchmark and the 60 FPS cap"]
+  },
+  "hogwarts-legacy-2023": {
+    "sintoma": "Constant stutter and FPS drops on PC, especially when moving around the castle and Hogsmeade; very high VRAM use with ray tracing.",
+    "causa": "Area streaming (traversal stutter), shader compilation and memory/VRAM leaks. TechPowerUp saw more than 14 GB of VRAM with RT on.",
+    "solucion": "Several patches: February's mentioned 'shader compilation optimization' but did not remove the stutter; May fixed memory leaks; the June 2, 2023 patch minimized traversal stutter, improved memory use and resolved the VRAM leak.",
+    "antes_despues": "No official numbers; the press describes partial improvements patch after patch.",
+    "lecciones": "If VRAM keeps growing during play, it is probably a leak in the game: restart the game and wait for the patch.",
+    "fuentes": ["Wccftech — June 2 patch: less traversal stutter and VRAM leak resolved", "TechPowerUp — May patch with memory fixes", "GosuGamers — The first patch does not fix the stutter", "WB Games — PC patch notes 3/8/2023"]
+  },
+  "forspoken-directstorage-2022": {
+    "juego": "Forspoken — DirectStorage (GDC demo)",
+    "sintoma": "Scene load times depend on the type of drive.",
+    "causa": "Loading is limited by I/O and by the overhead of the classic file API (Win32).",
+    "solucion": "DirectStorage to read from NVMe with less CPU overhead.",
+    "antes_despues": "Scene 2: NVMe 1.9 s, SATA SSD 3.7 s, hard drive 21.5 s. On NVMe, Win32 2.1 s versus DirectStorage 1.9 s (I/O rose from 2,862 to 4,829 MB/s, yet the load barely dropped). Scene 1: NVMe 2.2 s, SATA 4.6 s, HDD 24.6 s.",
+    "lecciones": "The big jump is going from hard drive to SSD, and from SATA to NVMe. DirectStorage alone adds little if the rest of the load (decompression, logic) is not optimized.",
+    "fuentes": ["Tom's Hardware — DirectStorage reduces Forspoken load times to less than two seconds", "PC Gamer — Thanks to DirectStorage, Forspoken loads in only one second", "Slashdot / Ars Technica — Only minor real-world gains on NVMe"]
+  },
+  "gta-online-carga-2021": {
+    "sintoma": "Multi-minute loads when entering GTA Online, with one CPU core at 100% and the drive almost idle.",
+    "causa": "A player (t0st) found that the game parsed a ~10 MB JSON with a parser that walked the whole string on every read, and checked ~63,000 items for duplicates with a linear search: quadratic work on a single thread.",
+    "solucion": "Cache the JSON string length and use a hash map for the duplicates. Rockstar confirmed the problem, shipped the fix in an update and paid a $10,000 bounty.",
+    "antes_despues": "Load time from about 6 min to 1 min 50 s (−69.4%) in the published tests.",
+    "lecciones": "If a load is slow with one thread at 100% and little disk reading, the bottleneck is the game's code, not your drive. GV Optimizer shows it: thread maxed out + low I/O during the pause.",
+    "fuentes": ["t0st — How I cut GTA Online loading times by 70%", "Tom's Hardware — GTAV fan fixes GTA Online's super lengthy load times", "HotHardware — Rockstar confirms the fix and pays the bug bounty"]
+  },
+  "ue5-pso-precaching": {
+    "juego": "Unreal Engine 5 (engine) — PSO precaching",
+    "sintoma": "Stutter the first time a material or effect is drawn in UE games running DX12.",
+    "causa": "In DX12/Vulkan every combination of shader and state (PSO) is compiled in the driver; if it is created right when needed, it blocks the frame.",
+    "solucion": "Up to UE 5.2 Epic recommended the 'Bundled PSO Cache' (record PSOs while playing and ship them). Since 5.2, PSO precaching works out the possible PSOs when each object loads and compiles them on background threads. It relies on the driver's cache existing.",
+    "antes_despues": "No numbers from Epic. A developer on the Unreal forum says they removed ~90% of open-world PSO stutter by preloading every model and effect in a demo scene (anecdotal).",
+    "lecciones": "This is why UE5 games 'compile shaders' in the menu: do not skip it. If the process is named *-Win64-Shipping.exe it is Unreal.",
+    "fuentes": ["Epic — Game engines and shader stuttering: Unreal Engine's solution", "Epic — PSO Precaching documentation", "Unreal forum — PSO precaching for open worlds"]
+  },
+  "fortnite-dx12-cache": {
+    "sintoma": "Heavy stutter and below-expected performance in DX12, match after match.",
+    "causa": "According to Epic, the client recompiles DirectX shaders over and over (damaged or invalid driver cache).",
+    "solucion": "Epic's official guide: with the game and launcher closed, delete the driver's DXCache folder (in AppData\\Local, AMD or NVIDIA subfolder). The next match will still stutter while it compiles again.",
+    "antes_despues": "No numbers.",
+    "lecciones": "On your RX 7600 the equivalent is 'Reset Shader Cache' in AMD Software. Use it only if the stutter does not go away when you revisit areas.",
+    "fuentes": ["Epic Games — Fortnite stutters heavily and has below expected performance on DirectX 12"]
+  },
+  "callisto-protocol-2022": {
+    "sintoma": "Constant stutter on PC from launch, even on high-end systems.",
+    "causa": "Digital Foundry found the game did not precompile its shaders (unusual for UE4), and it was also CPU bound.",
+    "solucion": "A patch the next day that precompiles shaders (with temporary stutter in the menu the first time) and a second patch that improved PSO caching.",
+    "antes_despues": "Digital Foundry: a 400 ms hitch on a Core i9-12900K became 750 ms on a Ryzen 5 3600 (before the patch). After the patch the press says shader stutter eased but other stutter remained; no later numbers.",
+    "lecciones": "The same hitch lasts longer on a slower CPU: shader compilation is CPU work.",
+    "fuentes": ["DSOGaming — The first patch fixes the shader compilation stutter", "Wccftech — Digital Foundry: Callisto's stutter is unbelievably bad", "DSOGaming — Second patch: PSO caching"]
+  },
+  "jedi-survivor-2023": {
+    "sintoma": "Low CPU-bound FPS and stutter when traversing the map, even with an RTX 4090.",
+    "causa": "High CPU cost on the main thread and asset loading while traversing (traversal stutter).",
+    "solucion": "A series of patches: the first raised FPS; later ones targeted FPS in CPU-bound scenes and dips; patch 9 greatly reduced traversal stutter without removing it.",
+    "antes_despues": "Patch 1: ~13% higher average FPS according to Digital Foundry; with more FPS the hitches stood out more by contrast. No consolidated later numbers.",
+    "lecciones": "Raising average FPS does not fix stutter: you have to look at the 1% low and frametime, which is what GV Optimizer measures.",
+    "fuentes": ["Tom's Hardware — Jedi: Survivor's first performance patch", "PC Gamer — The first patch helped, but it still needs serious work", "Wccftech — Patch 5: better, but the stutter remains"]
+  },
+  "cyberpunk-smt-ryzen-2020": {
+    "juego": "Cyberpunk 2077 — SMT on Ryzen",
+    "sintoma": "On Ryzen CPUs the game only used the physical cores and left the SMT threads idle; CPU-bound FPS.",
+    "causa": "A check in the engine (inherited from AMD's library) decided how many threads to use based on the CPU vendor.",
+    "solucion": "Patch 1.05 adjusted threading for 4- and 6-core Ryzen (8+ cores were left as they were). The community used a 'hex edit' of the executable. Since version 2.13 there is an SMT option in the game menu.",
+    "antes_despues": "Overclock3D, 6-core/12-thread Ryzen: 63.5 → 69.2 FPS (+9%). Tom's Hardware, Ryzen 7 3700X with the hex edit on top of 1.05: ~+11% average and ~+20% at the 99th percentile. On 12-16 core Ryzen the hex edit could make it worse.",
+    "lecciones": "Your 5700X3D has 8 cores: if a game has an SMT/threads option, try both with GV Optimizer in the same area and compare the 1% low.",
+    "fuentes": ["CookiePLMonster — Cyberpunk 2077 and AMD CPUs (original analysis)", "Overclock3D — Patch 1.05 tested on Ryzen", "Tom's Hardware — Cyberpunk 2077 bug bulldozes AMD Ryzen: here's a fix, tested"]
+  },
+  "ratchet-directstorage-2023": {
+    "motor": "Insomniac Engine (Nixxes port)",
+    "api": "DX12 + DirectStorage 1.2 (GPU decompression)",
+    "sintoma": "At launch, much worse performance than expected on GeForce RTX; it did not happen on AMD.",
+    "causa": "A bug related to DirectStorage GPU decompression.",
+    "solucion": "User workaround: delete the dstorage.dll files to fall back to CPU decompression. Later tests on new hardware show nearly identical results with GPU or CPU.",
+    "antes_despues": "Launch: no official numbers. Tom's Hardware with an RTX 5090 (later test): 4K −0.95% average and −8.48% 1% low with GPU decompression; 1440p +1.19% / +5.26%; 1080p +0.48% / +11.11%.",
+    "lecciones": "DirectStorage with GPU decompression competes with rendering for the GPU. On AMD this case did not apply, but it is a suspect to watch if FPS drops while loading areas.",
+    "fuentes": ["Tom's Hardware — DirectStorage bug drops frame rates in Rift Apart", "Tom's Hardware — Testing DirectStorage with GPU decompression on Blackwell"]
+  },
+  "spiderman2-directstorage-2025": {
+    "motor": "Insomniac Engine (Nixxes port)",
+    "api": "DX12 + DirectStorage (GPU decompression)",
+    "sintoma": "Lower performance than expected at the PC launch.",
+    "causa": "DirectStorage GPU decompression took performance away from rendering, according to community tests.",
+    "solucion": "Workaround: disable DirectStorage (delete its DLLs) to decompress on the CPU. Nixxes updated DirectStorage to 1.2.3 in patch 5; we found no official note that disables GPU decompression.",
+    "antes_despues": "Compusemble, RTX 4090 at 4K: +10% FPS with DirectStorage disabled. Sebastian Castellanos: +6% at 1440p and +3% at 1080p.",
+    "lecciones": "With the GPU at 100%, any extra work on the GPU (decompression, frame generation) takes FPS away from rendering.",
+    "fuentes": ["PC Gamer — GPU-powered DirectStorage hobbles Spider-Man 2", "Club386 — Spider-Man 2's performance issues partly stem from DirectStorage"]
+  },
+  "stalker2-patch11-2024": {
+    "juego": "S.T.A.L.K.E.R. 2: Heart of Chornobyl — patch 1.1",
+    "sintoma": "Low, uneven FPS in areas with many NPCs (settlements).",
+    "causa": "CPU cost of the NPC simulation (A-Life) and of UE5's main thread.",
+    "solucion": "Patch 1.1 (December 2024, over 1,800 fixes): performance improvements in populated areas and a fix for RTX 30 cards with FSR frame generation.",
+    "antes_despues": "Overclock3D: no major average-FPS gains on AMD or NVIDIA; in one CPU-bound scene the 1% low rose 12.8%.",
+    "lecciones": "When a patch targets the CPU, the improvement shows up in the 1% low before the average FPS.",
+    "fuentes": ["Overclock3D — STALKER 2 patch 1.1 tested", "Wccftech — Patch 1.1 notes"]
+  },
+  "silent-hill-2-2024": {
+    "sintoma": "Stutter when moving through the map (traversal stutter) even though the average FPS was stable.",
+    "causa": "UE5 level and asset streaming while traversing.",
+    "solucion": "Bloober Team's patch 1.04 said it reduced stutter and added a new option that might help. The community released mods (21 Sacraments Patch, Stuttering Fix) that change engine settings.",
+    "antes_despues": "According to GameGPU, a fan patch raised the 0.1% low by 52% (third-party figure, unverified). No official numbers for patch 1.04.",
+    "lecciones": "UE5 traversal stutter is not fixed with more GPU: it depends on streaming and the CPU. NVMe and a lower view distance help a bit.",
+    "fuentes": ["Kotaku — Patch 1.04 and the PC stutter fix", "GameGPU — A fan patch raises the 0.1% low by 52%", "Wccftech — Yet another Unreal Engine case of 'Stutter Struggle'"]
+  },
+  "oblivion-remastered-2025": {
+    "sintoma": "FPS drops and traversal stutter in the open world even on top hardware. Digital Foundry called it one of the worst-running games it had tested.",
+    "causa": "High CPU cost and open-world streaming with UE5 running on top of the original engine.",
+    "solucion": "Patch 1.2 aimed to reduce open-world stutter; results were mixed according to users. The community uses the 'Ultimate Engine Tweaks' mod. Bethesda said it was looking into bringing optimizations from the Switch 2 version to PC.",
+    "antes_despues": "No consolidated numbers: some outlets see improvement with 1.2 and Steam users report it got worse.",
+    "lecciones": "A 'less stutter' patch can make things worse on your PC: measure before and after with GV Optimizer on the same route.",
+    "fuentes": ["Wccftech — Digital Foundry: an impressive remaster with dire performance", "Wccftech — Patch 1.2 in beta to reduce stutter", "Notebookcheck — Performance worse after the patch, users say"]
+  },
+  "borderlands4-2025": {
+    "sintoma": "Low FPS and stutter at launch; after a September patch, more stutter during the first minutes.",
+    "causa": "Shader compilation in the background during play after the patch, plus a generally high UE5 cost.",
+    "solucion": "Gearbox asked players to wait ~15 minutes while playing for the shaders to finish compiling. In December 2025, according to DSOGaming, Profile-Guided Optimization (PGO) was enabled with higher FPS and less stutter.",
+    "antes_despues": "No independent numbers. DSOGaming claims an RTX 5060 Ti 8 GB now runs better on High after PGO (not verified by another outlet).",
+    "lecciones": "If stutter is concentrated in the first minutes after a patch, wait: it is the cache filling up. GV Optimizer groups hitches by minute so you can see it.",
+    "fuentes": ["PC Gamer — Gearbox: the new stutter will go away as shaders compile", "DSOGaming — Major performance update on PC", "2K — PC performance status update"]
+  },
+  "mh-wilds-vram-2025": {
+    "sintoma": "Stutter from texture streaming, high VRAM use (worse on 8 GB GPUs) and drops in camps.",
+    "causa": "High-resolution texture streaming, a menu VRAM estimate that showed less than the real use, and a DLC check bug that cost performance in camps.",
+    "solucion": "Title Update 2 reworked VRAM use and corrected the estimate. Title Update 4 (Dec 2025) removed much of the streaming stutter. Patch 1.040.03.01 (January 2026) reduced VRAM, trimmed the HD texture pack and fixed the DLC bug.",
+    "antes_despues": "No exact numbers in the sources: reviews say the biggest gains were on 8 GB GPUs; Digital Foundry saw poor textures in some areas even on High after TU4.",
+    "lecciones": "Do not trust the game's menu VRAM meter: GV Optimizer measures the process's real VRAM.",
+    "fuentes": ["Notebookcheck — Title Update 4 improves FPS and kills stutter", "PCGamesN — Title Update 2 brings PC improvements", "VGC — PC patch for the DLC performance bug", "TechRadar — Capcom has fixed Monster Hunter Wilds (tested)"]
+  },
+  "batman-arkham-knight-2015": {
+    "sintoma": "Capped at 30 FPS, stutter while driving and excessive VRAM use. Warner pulled the game from sale on PC.",
+    "causa": "A 30 FPS cap in the configuration, slow open-world streaming and poor memory/VRAM management.",
+    "solucion": "Change Max_FPS=30 to a high value in BmSystemSettings.ini (workaround). The official patch added FPS options above 30, fewer hitches and RAM and VRAM optimizations.",
+    "antes_despues": "No numbers: Tom's Hardware saw smoother camera movement after the patch; Digital Foundry said there were no further improvements over the interim patch.",
+    "lecciones": "If a game is locked at 30 or 60, check its config file and V-Sync before blaming the hardware.",
+    "fuentes": ["PC Gamer — Did they fix Batman: Arkham Knight?", "Tom's Hardware — WB Games finally patches Arkham Knight: better or worse?", "PCGamesN — The patch does not fix the VRAM problems"]
+  },
+  "dragons-dogma-2-2024": {
+    "sintoma": "Very low FPS in cities; lowering the resolution barely helped.",
+    "causa": "Capcom and its developers attributed it mainly to NPC AI processing: the CPU was the bottleneck.",
+    "solucion": "Several updates reduced CPU load. The October 2024 update added a CPU/NPC saving mode and removed Denuvo.",
+    "antes_despues": "Overclock3D: the first update raised the average only slightly but the 1st percentile a lot, with more stable frametimes in cities. After October, Automaton cites 50-60 FPS on consoles and PC. Overclock3D still could not hold a constant 60+ FPS in cities with an i9-13900K.",
+    "lecciones": "If lowering the resolution does not raise FPS, you are CPU bound: exactly what GV Optimizer detects with a high 'busiest thread' and low GPU load.",
+    "fuentes": ["Automaton — The frame rate issues came from the NPCs' AI", "Overclock3D — Update tested: huge CPU framerate gains", "PC Gamer — NPCs are making CPUs weep"]
+  },
+  "cities-skylines-2-2023": {
+    "sintoma": "Very low FPS on powerful GPUs; GPU at 100% even on low settings.",
+    "causa": "Too much geometry: citizen LODs were missing and object culling was poor (Tom's Hardware analysis). The studio denied the problem was the citizens' teeth.",
+    "solucion": "Patch 1.0.11f1: LOD independent of render resolution, optimizations to depth of field, fog and global illumination. Hotfix 1.0.12f1 reduced unnecessarily large character textures.",
+    "antes_despues": "No official numbers; Steam users reported lower GPU usage after the patch.",
+    "lecciones": "In games with lots of objects, depth of field, volumetric fog and global illumination are the first things to lower.",
+    "fuentes": ["Tom's Hardware — Cities: Skylines 2 performance autopsy", "TechRadar — No, the problem is not the teeth", "PC Gamer — First performance patch"]
+  },
+  "starfield-threading-2023": {
+    "sintoma": "Low CPU-bound FPS in cities and lower-than-expected GPU performance at launch.",
+    "causa": "An inefficient renderer threading model and high GPU cost.",
+    "solucion": "Patch 1.8.86: a new renderer threading model (better CPU usage, especially on high-end systems) and GPU optimizations. 2024 patches kept improving CPU-bound scenes.",
+    "antes_despues": "Digital Foundry called the beta 'a huge step forward'. MxBenchmarkPC: ~10 FPS more than at launch in GPU-bound scenes (patch 1.10.30). PCGH: a big improvement at the CPU limit, but the fluctuations and traversal stutter remain.",
+    "lecciones": "Better threading raises FPS on many-core CPUs, but it does not fix streaming.",
+    "fuentes": ["GamesRadar — The PC patch is a 'huge step forward' (Digital Foundry)", "Wccftech — Patch 1.10.30 versus launch", "PCGH — Performance before and after the patch"]
+  },
+  "black-myth-wukong-2024": {
+    "sintoma": "Very long shader compilation on first launch on modest CPUs; stutter in game.",
+    "causa": "CPU-heavy initial shader compilation; some shaders still compile during gameplay, plus streaming and Lumen hitches.",
+    "solucion": "Let the initial compilation finish; shader stutter disappears on the second pass. Lowering Lumen/global illumination reduces the rest.",
+    "antes_despues": "PC Gamer: the first compilation took more than 10 min on a Core i5-9600K and under 1 min on a Ryzen 9 9950X. DSOGaming: the shader stutter did not appear on the second pass.",
+    "lecciones": "Shader compilation scales with CPU cores: your 8-core 5700X3D gets through it fairly quickly.",
+    "fuentes": ["PC Gamer — Best settings for Black Myth: Wukong (and shader times)", "DSOGaming — PC performance analysis"]
+  },
+  "ac-shadows-2025": {
+    "juego": "Assassin's Creed Shadows (an example of a good port)",
+    "sintoma": "Reference case: no shader or traversal stutter in most reviews.",
+    "causa": "It precompiles shaders on first launch (quickly) and never does it again; the open world loads without hitches.",
+    "solucion": "Full precompilation at startup + well-budgeted streaming. It includes a benchmark with a stutter counter.",
+    "antes_despues": "TechRadar: the benchmark's stutter counter read zero in all its tests. PC Gamer: no shader or traversal stutter over several hours, though with a poor 1% low on low-end systems.",
+    "lecciones": "If a game like this stutters on your PC, suspect your system (driver, corrupted cache, slow drive or full VRAM) before the game.",
+    "fuentes": ["PC Gamer — AC Shadows PC performance analysis", "TechRadar — One of the most beautiful PC ports", "TechPowerUp — Benchmark with 30 GPUs"]
+  },
+  "dead-space-remake-2023": {
+    "sintoma": "Frametime spikes when opening doors or crossing invisible boundaries between areas, with high and stable FPS the rest of the time.",
+    "causa": "Loading of the next area when crossing the boundary (traversal stutter), described as CPU bound during streaming.",
+    "solucion": "We found no official notes that fix it; users say the patches did not change its intensity.",
+    "antes_despues": "No data: only user reports on the EA forum.",
+    "lecciones": "A hitch that always happens in the same spot (a door) and repeats when you come back is streaming, not shaders.",
+    "fuentes": ["EA forum — Traversal stutter on PC", "EA forum — Traversal stutter appears CPU bound during streaming"]
+  },
+  "spiderman-remastered-rt-cpu-2022": {
+    "juego": "Marvel's Spider-Man Remastered (PC) — ray tracing and the CPU",
+    "motor": "Insomniac Engine (Nixxes port)",
+    "sintoma": "CPU-bound FPS when ray tracing is on, even though the GPU has headroom.",
+    "causa": "With RT, the CPU manages the scene's BVH structure (much more PCIe traffic) on top of streaming the city.",
+    "solucion": "Turn off RT reflections or lower their object/geometry distance; on powerful CPUs the cost is smaller.",
+    "antes_despues": "DSOGaming: with RT its CPU averaged 64 FPS (minimum 57); without RT, always above 100 FPS. CapFrameX saw about 5 times more PCIe traffic with RT.",
+    "lecciones": "Ray tracing does not only cost GPU: it costs CPU too. If turning RT on lowers GPU usage and raises one thread, RT is making you CPU bound.",
+    "fuentes": ["DSOGaming — Spider-Man Remastered PC performance", "TechSpot — Spider-Man Remastered benchmarks", "PCGH — CPU and GPU benchmarks"]
+  },
+  "windows-vbs-hvci": {
+    "juego": "Windows 11 — VBS / HVCI (memory integrity)",
+    "motor": "System",
+    "sintoma": "Slightly lower FPS overall, especially in CPU-bound games.",
+    "causa": "Virtualization-based security and memory integrity add overhead to certain kernel operations.",
+    "solucion": "It is a security protection: do not turn it off blindly. If you try it, compare with GV Optimizer in the same scene and decide. Windows Security > Device security > Core isolation.",
+    "antes_despues": "Tom's Hardware (2021, 11th-gen Intel): ~5% average, 7% peak in one game. A later Tom's retest: up to 10% even with an RTX 4090. PCWorld saw no drastic drop; Digital Trends ~3%.",
+    "lecciones": "A small gain in exchange for less security. Only worth considering if you are very CPU limited.",
+    "fuentes": ["Tom's Hardware — Do Windows 11's security features really hobble gaming performance?", "Tom's Hardware — Default Windows VBS setting slows games up to 10%", "PCWorld — Does Windows 11 nuke gaming performance?"]
+  },
+  "resizable-bar-sam": {
+    "motor": "System",
+    "sintoma": "Slightly lower performance than expected in some games with AMD GPUs.",
+    "causa": "Without Resizable BAR, the CPU only sees 256 MB of VRAM at a time.",
+    "solucion": "Enable 'Above 4G Decoding' and 'Re-Size BAR' in the BIOS (AMD calls it Smart Access Memory). AMD Software shows whether it is active.",
+    "antes_despues": "AMD promised up to +16% and NVIDIA up to +12%. TechPowerUp (22 games, AMD): up to ~6% in games that access VRAM heavily. TechSpot (36 games): overall almost no change; some games lose performance.",
+    "lecciones": "With an RX 7600 and a Ryzen 5000, leave it on: it almost always adds something and AMD validates it in its drivers.",
+    "fuentes": ["TechPowerUp — AMD Smart Access Memory, 22 games", "TechSpot — AMD Smart Access Memory tested", "PCWorld — Resizable BAR explained"]
+  },
+  "unity-incremental-gc": {
+    "juego": "Unity — incremental GC (engine)",
+    "sintoma": "Periodic hitches every few seconds in a Unity game with a good average FPS.",
+    "causa": "The garbage collector stops the whole game to clean up managed (C#) memory.",
+    "solucion": "Enable incremental GC (Player Settings), which spreads the work across several frames, and reduce per-frame allocations. The CoreCLR and Web backends do not support it.",
+    "antes_despues": "Unity blog (test project): ~30 ms spikes every few seconds without incremental GC; with it, a steady 60 FPS. Unity warns it is not always beneficial.",
+    "lecciones": "If you make Unity games, the GV Optimizer SDK can mark GC as an event so you can see whether it lines up with the hitches.",
+    "fuentes": ["Unity Blog — Feature preview: Incremental Garbage Collection", "Unity Manual — Garbage collection modes"]
+  },
+  "ue-animation-budget": {
+    "juego": "Unreal Engine — Animation Budget Allocator (engine)",
+    "sintoma": "The game thread spikes with many animated characters on screen (crowds, battles).",
+    "causa": "Every skeletal mesh evaluates its animation graph every frame; with dozens of characters the CPU cost adds up.",
+    "solucion": "The Animation Budget Allocator plugin sets a budget in ms for animation and dynamically lowers the update rate (with interpolation) of less important characters.",
+    "antes_despues": "No numbers from Epic. A forum user measured ~800 µs per evaluation of one animation graph (anecdotal).",
+    "lecciones": "As a player, the equivalent setting is 'crowd density' or 'number of NPCs'.",
+    "fuentes": ["Epic — Animation Budget Allocator in Unreal Engine"]
+  },
+  "steam-vulkan-precache": {
+    "juego": "Steam — Vulkan shader pre-caching",
+    "motor": "System (Steam / Fossilize)",
+    "sintoma": "Compilation stutter in Vulkan games (and on Linux/Proton).",
+    "causa": "Pipeline compilation during gameplay.",
+    "solucion": "Steam downloads and compiles in the background pipelines collected from other players (Valve's Fossilize library). Setting in Steam > Settings > Shader Pre-Caching.",
+    "antes_despues": "No numbers: outlets say few games took advantage of it at first, and some users see no effect.",
+    "lecciones": "On Windows with DX12 it helps little; for Vulkan games it is worth leaving on.",
+    "fuentes": ["GamingOnLinux — Valve improves Linux Vulkan shader pre-caching", "Phoronix — Steam ironing out shader pre-caching"]
+  },
+  "advanced-shader-delivery-2026": {
+    "motor": "System (DirectX 12) / Unreal Engine 5.8",
+    "sintoma": "Shader compilation stutter and 'compiling shaders' waits when a game, patch or driver is new.",
+    "causa": "Every PC compiles shaders for its own GPU and driver; the first person to play always suffers the compilation.",
+    "solucion": "Advanced Shader Delivery ships shaders already compiled for your GPU and driver with the game download. It needs Windows 11 24H2+, the game must opt in and, for now, games from the Xbox app for PC. NVIDIA supports it from driver 621.01; it opened to Radeon in mid-2026 with games such as Forza Horizon 6. Unreal Engine 5.8 supports it.",
+    "antes_despues": "No independent numbers in the sources we found.",
+    "lecciones": "Keep the AMD driver up to date and, if the game is on the Xbox app and supports it, it may spare you the initial compilation.",
+    "fuentes": ["Wccftech — Unreal Engine 5.8 adds Advanced Shader Delivery support", "Help Desk Geek — NVIDIA and reducing shader stutter", "ResetEra — Digital Foundry on Advanced Shader Delivery"]
+  }
+}

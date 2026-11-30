@@ -1,0 +1,259 @@
+{
+  "tlou1-shaders-2023": {
+    "juego": "The Last of Us Part I（PC）",
+    "motor": "自研引擎（Naughty Dog）",
+    "sintoma": "PC 版发售时，游戏首次启动要花很长时间“构建着色器”；如果在完成前开始游玩，会崩溃和卡顿。在 AMD 显卡上，部分着色器加载极慢。",
+    "causa": "游戏首次启动时会为你的 GPU 和驱动编译全部着色器，而这个过程又慢又吃 CPU。",
+    "solucion": "1.0.5.0 补丁（2023 年 5 月）缩短了着色器构建时间，并改善了 AMD 平台的 CPU 性能和加载时间。AMD 发布了 Adrenalin 23.4.3 驱动，修复了该游戏中编译时间过长的问题。补丁会强制重新构建一次着色器。",
+    "antes_despues": "没有官方数据：Naughty Dog 没有公布编译时间缩短了多少。",
+    "lecciones": "如果游戏在启动时编译着色器，请让它完成。打补丁或更新驱动后会重新编译：这不是你的问题。"
+  },
+  "tlou1-vram-8gb-2023": {
+    "juego": "The Last of Us Part I（PC）— 8 GB 显存测试",
+    "motor": "自研引擎（Naughty Dog）",
+    "sintoma": "在 8 GB 显卡上开启“极高”纹理时卡顿严重、1% low 很低，即使平均 FPS 看起来还可以。",
+    "causa": "在“极高”画质下，即使是 1080p 游戏也会占用超过 12 GB 显存；装不下时，数据会通过 PCIe 溢出到系统内存。",
+    "solucion": "降低纹理质量，让占用能装进显存。1.0.5.0 补丁还改进了“低”和“中”档的纹理，让降低画质后不那么难看。",
+    "antes_despues": "Hardware Unboxed（经 TechSpot），1440p 极高：RX 6800（16 GB）平均 77 FPS，RTX 3070（8 GB）为 56 FPS。在一个高负载场景中，RTX 3070 的 1% low 约为 20 FPS，RX 6800 约为 80。1% low 与平均值的差距：RX 6800 为 25%，RTX 3070 为 46%。",
+    "lecciones": "你的 RX 7600 只有 8 GB 显存：如果 GV Optimizer 显示显存超过约 7 GB 且伴随卡顿，先降低纹理。"
+  },
+  "elden-ring-stutter-2022": {
+    "motor": "自研引擎（FromSoftware）",
+    "sintoma": "PC 版发售时卡顿频繁，即使是高配电脑，在首次看到特效或区域、穿过加载区域时都会卡。",
+    "causa": "游戏过程中的着色器编译（DX12），以及另外的区域加载卡顿。Valve 告诉 Digital Foundry，管线编译并不能解释他们看到的大部分严重卡顿。",
+    "solucion": "首日补丁加入了着色器缓存，减少了编译卡顿，但没有解决区域加载卡顿。玩得越久，缓存越满，卡顿越少。",
+    "antes_despues": "没有数据：来源只描述了定性的改善，以及数月后仍存在的卡顿。",
+    "lecciones": "同一款游戏里有两种卡顿：着色器卡顿重复经过时会消失，区域加载卡顿则不会。"
+  },
+  "elden-ring-60fps-2022": {
+    "juego": "Elden Ring — 60 FPS 上限",
+    "motor": "自研引擎（FromSoftware）",
+    "sintoma": "即使 GPU 有余量，游戏在 PC 上也从不超过 60 FPS；在 165 Hz 显示器上显得不够流畅。",
+    "causa": "游戏强制的 60 FPS 上限（强制 60 Hz 并开启垂直同步）。论坛说游戏逻辑与 FPS 绑定，但 FromSoftware 没有确认。",
+    "solucion": "没有官方方案。有模组可以解除上限（PC Gamer 测到约 90 FPS），但在线有封号风险，也可能出现逻辑错误。",
+    "antes_despues": "固定 60 FPS；使用模组在 PC Gamer 的测试中约 90 FPS（无稳定性数据）。",
+    "lecciones": "如果 GV Optimizer 显示 FPS 卡在 60 而 GPU 没满载，上限来自游戏本身：升级硬件也没用。"
+  },
+  "hogwarts-legacy-2023": {
+    "sintoma": "PC 上持续卡顿和掉帧，尤其是在城堡和霍格莫德村里移动时；开启光线追踪后显存占用非常高。",
+    "causa": "区域流式加载（穿行卡顿）、着色器编译以及内存/显存泄漏。TechPowerUp 看到开启 RT 后显存占用超过 14 GB。",
+    "solucion": "多个补丁：2 月的补丁提到“着色器编译优化”，但没有消除卡顿；5 月修复了内存泄漏；2023 年 6 月 2 日的补丁将穿行卡顿降到最低，改进了内存使用并修复了显存泄漏。",
+    "antes_despues": "没有官方数据；媒体描述为逐个补丁的部分改善。",
+    "lecciones": "如果游戏过程中显存一直上涨，很可能是游戏泄漏：重启游戏并等待补丁。"
+  },
+  "forspoken-directstorage-2022": {
+    "juego": "Forspoken — DirectStorage（GDC 演示）",
+    "sintoma": "场景加载时间取决于存储设备类型。",
+    "causa": "加载受限于 I/O 以及传统文件 API（Win32）的开销。",
+    "solucion": "使用 DirectStorage，以更低的 CPU 开销从 NVMe 读取。",
+    "antes_despues": "场景 2：NVMe 1.9 秒，SATA SSD 3.7 秒，机械硬盘 21.5 秒。在 NVMe 上，Win32 为 2.1 秒，DirectStorage 为 1.9 秒（I/O 从 2,862 MB/s 升到 4,829 MB/s，但加载时间几乎没缩短）。场景 1：NVMe 2.2 秒，SATA 4.6 秒，HDD 24.6 秒。",
+    "lecciones": "真正的飞跃是从机械硬盘换到 SSD、从 SATA 换到 NVMe。如果加载的其他部分（解压、逻辑）没有优化，单靠 DirectStorage 提升有限。"
+  },
+  "gta-online-carga-2021": {
+    "sintoma": "进入 GTA Online 要加载好几分钟，一个 CPU 核心占用 100%，硬盘却几乎闲置。",
+    "causa": "一位玩家（t0st）发现，游戏用一个每次读取都要遍历整个字符串的解析器来解析约 10 MB 的 JSON，并且用线性查找对约 63,000 个条目做去重检查：在单线程上做平方级的工作。",
+    "solucion": "缓存 JSON 字符串的长度，并用哈希表做去重。Rockstar 确认了问题，在更新中加入修复，并支付了 10,000 美元的漏洞赏金。",
+    "antes_despues": "在公开的测试中，加载时间从约 6 分钟降到 1 分 50 秒（−69.4%）。",
+    "lecciones": "如果加载很慢、一个线程占用 100%、磁盘读取却很少，瓶颈在游戏代码，而不是你的硬盘。GV Optimizer 能看出来：暂停期间线程满载 + I/O 很低。"
+  },
+  "ue5-pso-precaching": {
+    "juego": "Unreal Engine 5（引擎）— PSO 预缓存",
+    "sintoma": "在使用 DX12 的 UE 游戏中，首次绘制某个材质或特效时卡顿。",
+    "causa": "在 DX12/Vulkan 中，每种着色器与状态的组合（PSO）都要在驱动中编译；如果在需要时才创建，就会阻塞这一帧。",
+    "solucion": "在 UE 5.2 之前，Epic 推荐“Bundled PSO Cache”（游玩时录制 PSO 并随游戏发布）。从 5.2 开始，PSO 预缓存会在加载每个对象时推算可能用到的 PSO，并在后台线程编译。它依赖驱动缓存的存在。",
+    "antes_despues": "Epic 没有给出数据。一位开发者在 Unreal 论坛上说，通过在演示场景中预加载所有模型和特效，消除了约 90% 的开放世界 PSO 卡顿（个例）。",
+    "lecciones": "这就是 UE5 游戏要在菜单里“编译着色器”的原因：不要跳过。如果进程名是 *-Win64-Shipping.exe，就是虚幻引擎游戏。"
+  },
+  "fortnite-dx12-cache": {
+    "sintoma": "DX12 下一局接一局地严重卡顿，性能低于预期。",
+    "causa": "据 Epic 说，客户端一遍又一遍地重新编译 DirectX 着色器（驱动缓存损坏或失效）。",
+    "solucion": "Epic 官方指南：关闭游戏和启动器后，删除驱动的 DXCache 文件夹（在 AppData\\Local 下的 AMD 或 NVIDIA 子文件夹中）。下一局在重新编译期间仍会卡顿。",
+    "antes_despues": "没有数据。",
+    "lecciones": "在你的 RX 7600 上，对应的是 AMD Software 中的“重置着色器缓存”。只有在重复经过相同区域卡顿仍不消失时才使用。"
+  },
+  "callisto-protocol-2022": {
+    "sintoma": "PC 版从发售起就持续卡顿，高端电脑也不例外。",
+    "causa": "Digital Foundry 发现游戏没有预编译着色器（这在 UE4 中很少见），而且还受 CPU 限制。",
+    "solucion": "次日发布的补丁会预编译着色器（首次运行时菜单中会暂时卡顿），第二个补丁改进了 PSO 缓存。",
+    "antes_despues": "Digital Foundry：在 Core i9-12900K 上 400 ms 的卡顿，在 Ryzen 5 3600 上变成 750 ms（补丁前）。补丁后媒体称着色器卡顿有所缓解，但其他卡顿仍在；没有后续数据。",
+    "lecciones": "同样的卡顿在更慢的 CPU 上持续更久：着色器编译是 CPU 的工作。"
+  },
+  "jedi-survivor-2023": {
+    "sintoma": "即使用 RTX 4090，也有受 CPU 限制的低 FPS 和穿越地图时的卡顿。",
+    "causa": "主线程 CPU 开销高，以及移动过程中加载资源（穿行卡顿）。",
+    "solucion": "一系列补丁：第一个提高了 FPS；之后的补丁针对 CPU 受限场景的 FPS 和掉帧；第 9 号补丁大幅减少了穿行卡顿，但没有消除。",
+    "antes_despues": "第 1 号补丁：据 Digital Foundry，平均 FPS 提高约 13%；FPS 变高后，卡顿在对比下反而更明显。没有整合后的后续数据。",
+    "lecciones": "提高平均 FPS 并不能解决卡顿：要看 1% low 和帧时间，这正是 GV Optimizer 测量的内容。"
+  },
+  "cyberpunk-smt-ryzen-2020": {
+    "juego": "Cyberpunk 2077 — Ryzen 上的 SMT",
+    "sintoma": "在 Ryzen CPU 上，游戏只使用物理核心，SMT 线程闲置；FPS 受 CPU 限制。",
+    "causa": "引擎中的一项检查（继承自 AMD 的库）根据 CPU 厂商决定使用多少线程。",
+    "solucion": "1.05 补丁调整了 4 核和 6 核 Ryzen 的线程分配（8 核及以上保持不变）。社区使用了对可执行文件的“十六进制修改”。从 2.13 版本起，游戏菜单中有 SMT 选项。",
+    "antes_despues": "Overclock3D，6 核 12 线程 Ryzen：63.5 → 69.2 FPS（+9%）。Tom's Hardware，Ryzen 7 3700X 在 1.05 基础上做十六进制修改：平均约 +11%，99 百分位约 +20%。在 12-16 核 Ryzen 上，十六进制修改可能反而变差。",
+    "lecciones": "你的 5700X3D 有 8 个核心：如果游戏有 SMT/线程选项，在同一区域用 GV Optimizer 分别测试两种设置，比较 1% low。"
+  },
+  "ratchet-directstorage-2023": {
+    "motor": "Insomniac Engine（Nixxes 移植）",
+    "api": "DX12 + DirectStorage 1.2（GPU 解压）",
+    "sintoma": "发售时在 GeForce RTX 上性能远低于预期；AMD 上没有这个问题。",
+    "causa": "与 DirectStorage GPU 解压相关的一个错误。",
+    "solucion": "玩家的变通办法：删除 dstorage.dll，回退到 CPU 解压。之后在新硬件上的测试显示，GPU 和 CPU 解压结果几乎相同。",
+    "antes_despues": "发售时：没有官方数据。Tom's Hardware 使用 RTX 5090（后续测试）：GPU 解压时 4K 平均 −0.95%、1% low −8.48%；1440p +1.19% / +5.26%；1080p +0.48% / +11.11%。",
+    "lecciones": "使用 GPU 解压的 DirectStorage 会和渲染争夺 GPU。这个案例在 AMD 上没有出现，但如果加载区域时 FPS 下降，它仍是值得怀疑的对象。"
+  },
+  "spiderman2-directstorage-2025": {
+    "motor": "Insomniac Engine（Nixxes 移植）",
+    "api": "DX12 + DirectStorage（GPU 解压）",
+    "sintoma": "PC 版发售时性能低于预期。",
+    "causa": "根据社区测试，DirectStorage 的 GPU 解压占用了渲染性能。",
+    "solucion": "变通办法：禁用 DirectStorage（删除其 DLL），改由 CPU 解压。Nixxes 在第 5 号补丁中把 DirectStorage 更新到 1.2.3；我们没有找到关闭 GPU 解压的官方说明。",
+    "antes_despues": "Compusemble，RTX 4090 4K：禁用 DirectStorage 后 FPS +10%。Sebastian Castellanos：1440p +6%，1080p +3%。",
+    "lecciones": "GPU 占用 100% 时，GPU 上的任何额外工作（解压、帧生成）都会从渲染中抢走 FPS。"
+  },
+  "stalker2-patch11-2024": {
+    "juego": "S.T.A.L.K.E.R. 2: Heart of Chornobyl — 1.1 补丁",
+    "sintoma": "在 NPC 很多的区域（定居点）FPS 低且不稳定。",
+    "causa": "NPC 模拟（A-Life）和 UE5 主线程的 CPU 开销。",
+    "solucion": "1.1 补丁（2024 年 12 月，超过 1,800 项修复）：改善了人口密集区域的性能，并修复了 RTX 30 系列使用 FSR 帧生成时的问题。",
+    "antes_despues": "Overclock3D：AMD 和 NVIDIA 上平均 FPS 都没有明显提升；在一个 CPU 受限场景中，1% low 提高了 12.8%。",
+    "lecciones": "当补丁针对 CPU 时，改善会先体现在 1% low 上，而不是平均 FPS。"
+  },
+  "silent-hill-2-2024": {
+    "sintoma": "即使平均 FPS 稳定，在地图中移动时也会卡顿（穿行卡顿）。",
+    "causa": "移动过程中 UE5 的关卡和资源流式加载。",
+    "solucion": "Bloober Team 的 1.04 补丁称减少了卡顿，并加入了一个可能有帮助的新选项。社区发布了修改引擎设置的模组（21 Sacraments Patch、Stuttering Fix）。",
+    "antes_despues": "据 GameGPU，一个玩家补丁将 0.1% low 提高了 52%（第三方数据，未经验证）。1.04 补丁没有官方数据。",
+    "lecciones": "UE5 的穿行卡顿靠更强的 GPU 解决不了：它取决于流式加载和 CPU。NVMe 和更短的可视距离会有一些帮助。"
+  },
+  "oblivion-remastered-2025": {
+    "sintoma": "即使是顶级硬件，开放世界中也会掉帧和穿行卡顿。Digital Foundry 称它是测试过的运行最差的游戏之一。",
+    "causa": "CPU 开销高，以及在原始引擎之上用 UE5 进行开放世界流式加载。",
+    "solucion": "1.2 补丁旨在减少开放世界卡顿；据玩家反馈效果好坏不一。社区使用“Ultimate Engine Tweaks”模组。Bethesda 表示正在研究把 Switch 2 版的优化带到 PC。",
+    "antes_despues": "没有整合数据：部分媒体认为 1.2 有改善，而 Steam 用户反映变差了。",
+    "lecciones": "号称“减少卡顿”的补丁在你的电脑上可能反而更糟：用 GV Optimizer 在同一路线上分别测量补丁前后。"
+  },
+  "borderlands4-2025": {
+    "sintoma": "发售时 FPS 低且卡顿；9 月的一个补丁之后，前几分钟卡顿更多。",
+    "causa": "补丁后游戏过程中在后台编译着色器，加上 UE5 整体开销较高。",
+    "solucion": "Gearbox 请玩家边玩边等约 15 分钟，直到着色器编译完成。据 DSOGaming，2025 年 12 月启用了配置文件引导优化（PGO），FPS 更高、卡顿更少。",
+    "antes_despues": "没有独立数据。DSOGaming 称 PGO 之后 RTX 5060 Ti 8 GB 在“高”画质下运行更好（未经其他媒体证实）。",
+    "lecciones": "如果补丁后的卡顿集中在前几分钟，请耐心等待：这是缓存在填充。GV Optimizer 会按分钟统计卡顿，方便你看出这一点。"
+  },
+  "mh-wilds-vram-2025": {
+    "sintoma": "纹理流式加载导致卡顿，显存占用高（8 GB 显卡更严重），营地中掉帧。",
+    "causa": "高分辨率纹理流式加载、菜单中的显存估算低于实际占用，以及一个在营地中拖累性能的 DLC 检查错误。",
+    "solucion": "Title Update 2 重做了显存使用并修正了估算。Title Update 4（2025 年 12 月）消除了大部分流式加载卡顿。1.040.03.01 补丁（2026 年 1 月）降低了显存占用，精简了高清纹理包，并修复了 DLC 错误。",
+    "antes_despues": "来源中没有精确数据：评测称 8 GB 显卡受益最大；Digital Foundry 在 TU4 之后发现，即使在“高”画质下，部分区域的纹理仍然很差。",
+    "lecciones": "不要相信游戏菜单里的显存计量：GV Optimizer 测量的是进程的真实显存。"
+  },
+  "batman-arkham-knight-2015": {
+    "sintoma": "锁 30 FPS、驾驶时卡顿、显存占用过高。华纳曾将 PC 版下架停售。",
+    "causa": "配置中的 30 FPS 上限、开放世界流式加载缓慢，以及内存/显存管理不善。",
+    "solucion": "在 BmSystemSettings.ini 中把 Max_FPS=30 改成一个较大的值（变通办法）。官方补丁加入了 30 以上的 FPS 选项，减少了卡顿，并优化了内存和显存。",
+    "antes_despues": "没有数据：Tom's Hardware 认为补丁后镜头更流畅；Digital Foundry 表示与临时补丁相比没有进一步改善。",
+    "lecciones": "如果游戏锁在 30 或 60，在怪硬件之前先检查它的配置文件和垂直同步。"
+  },
+  "dragons-dogma-2-2024": {
+    "sintoma": "城市中 FPS 很低；降低分辨率几乎没有帮助。",
+    "causa": "Capcom 及其开发者将其主要归因于 NPC AI 的计算：瓶颈在 CPU。",
+    "solucion": "多次更新降低了 CPU 负载。2024 年 10 月的更新加入了 CPU/NPC 节能模式，并移除了 Denuvo。",
+    "antes_despues": "Overclock3D：第一次更新只略微提高了平均值，但大幅提高了第 1 百分位，城市中的帧时间更稳定。10 月之后，Automaton 称主机和 PC 上为 50-60 FPS。Overclock3D 用 i9-13900K 在城市中仍无法稳定在 60+ FPS。",
+    "lecciones": "如果降低分辨率 FPS 不涨，就是受 CPU 限制：这正是 GV Optimizer 通过“最忙线程”占用高、GPU 占用低识别出来的情况。"
+  },
+  "cities-skylines-2-2023": {
+    "sintoma": "在强力 GPU 上 FPS 也很低；即使低画质 GPU 也是 100%。",
+    "causa": "几何体过多：市民缺少 LOD，物体剔除也很弱（Tom's Hardware 的分析）。工作室否认问题出在市民的牙齿上。",
+    "solucion": "1.0.11f1 补丁：LOD 不再依赖渲染分辨率，优化了景深、雾和全局光照。1.0.12f1 热修复缩小了过大的角色纹理。",
+    "antes_despues": "没有官方数据；Steam 用户反映补丁后 GPU 占用降低。",
+    "lecciones": "在物体极多的游戏里，景深、体积雾和全局光照是最先该降低的设置。"
+  },
+  "starfield-threading-2023": {
+    "sintoma": "城市中受 CPU 限制的低 FPS，发售时 GPU 性能也低于预期。",
+    "causa": "渲染器的线程模型效率低，以及 GPU 开销高。",
+    "solucion": "1.8.86 补丁：新的渲染器线程模型（更好地利用 CPU，尤其是在高端电脑上）和 GPU 优化。2024 年的补丁继续改善 CPU 受限场景。",
+    "antes_despues": "Digital Foundry 称测试版是“巨大的进步”。MxBenchmarkPC：在 GPU 受限场景中比发售时多约 10 FPS（1.10.30 补丁）。PCGH：CPU 受限时有大幅改善，但波动和穿行卡顿仍在。",
+    "lecciones": "更好的多线程能提高多核 CPU 上的 FPS，但解决不了流式加载问题。"
+  },
+  "black-myth-wukong-2024": {
+    "sintoma": "在中低端 CPU 上，首次启动的着色器编译非常久；游戏中有卡顿。",
+    "causa": "初次着色器编译非常吃 CPU；部分着色器在游戏过程中仍在编译，另有流式加载和 Lumen 导致的卡顿。",
+    "solucion": "让初次编译完成；着色器卡顿在第二遍时会消失。降低 Lumen/全局光照可以减少其余卡顿。",
+    "antes_despues": "PC Gamer：首次编译在 Core i5-9600K 上超过 10 分钟，在 Ryzen 9 9950X 上不到 1 分钟。DSOGaming：第二遍时没有再出现着色器卡顿。",
+    "lecciones": "着色器编译随 CPU 核心数扩展：你的 8 核 5700X3D 编译得相当快。"
+  },
+  "ac-shadows-2025": {
+    "juego": "Assassin's Creed Shadows（优秀移植的例子）",
+    "sintoma": "参考案例：大多数评测中既没有着色器卡顿，也没有穿行卡顿。",
+    "causa": "首次启动时（很快地）预编译着色器，之后不再重复；开放世界加载没有卡顿。",
+    "solucion": "启动时完整预编译 + 预算合理的流式加载。内置带卡顿计数器的基准测试。",
+    "antes_despues": "TechRadar：基准测试的卡顿计数器在所有测试中都为零。PC Gamer：数小时内没有着色器或穿行卡顿，但低配电脑上 1% low 较差。",
+    "lecciones": "如果这样的游戏在你的电脑上卡顿，先怀疑你的系统（驱动、缓存损坏、硬盘慢或显存满），而不是游戏。"
+  },
+  "dead-space-remake-2023": {
+    "sintoma": "开门或穿过区域之间的隐形边界时帧时间飙升，其余时间 FPS 高且稳定。",
+    "causa": "穿过边界时加载下一区域（穿行卡顿），被描述为流式加载期间受 CPU 限制。",
+    "solucion": "我们没有找到修复它的官方说明；玩家说补丁没有改变卡顿程度。",
+    "antes_despues": "没有数据：只有 EA 论坛上的用户反馈。",
+    "lecciones": "总在同一个地方（一扇门）出现、回来时还会重复的卡顿是流式加载，而不是着色器。"
+  },
+  "spiderman-remastered-rt-cpu-2022": {
+    "juego": "Marvel's Spider-Man Remastered（PC）— 光线追踪与 CPU",
+    "motor": "Insomniac Engine（Nixxes 移植）",
+    "sintoma": "开启光线追踪后 FPS 受 CPU 限制，即使 GPU 还有余量。",
+    "causa": "开启 RT 后，CPU 除了城市流式加载，还要管理场景的 BVH 结构（PCIe 流量大幅增加）。",
+    "solucion": "关闭 RT 反射或降低其物体/几何距离；在高性能 CPU 上开销更小。",
+    "antes_despues": "DSOGaming：开启 RT 时其 CPU 平均 64 FPS（最低 57）；关闭 RT 时始终高于 100 FPS。CapFrameX 观察到开启 RT 后 PCIe 流量约为 5 倍。",
+    "lecciones": "光线追踪不只吃 GPU，也吃 CPU。如果开启 RT 后 GPU 占用下降、某个线程升高，说明 RT 让你受 CPU 限制了。"
+  },
+  "windows-vbs-hvci": {
+    "juego": "Windows 11 — VBS / HVCI（内存完整性）",
+    "motor": "系统",
+    "sintoma": "整体 FPS 略低，CPU 受限的游戏尤其明显。",
+    "causa": "基于虚拟化的安全性和内存完整性会给某些内核操作增加开销。",
+    "solucion": "这是一项安全保护：不要盲目关闭。如果想试，用 GV Optimizer 在同一场景对比后再决定。Windows 安全中心 > 设备安全性 > 内核隔离。",
+    "antes_despues": "Tom's Hardware（2021 年，Intel 第 11 代）：平均约 5%，某款游戏最高 7%。Tom's 后来的复测：即使是 RTX 4090 也最多 10%。PCWorld 没有看到大幅下降；Digital Trends 约 3%。",
+    "lecciones": "以降低安全性换来一点点提升。只有在 CPU 瓶颈非常严重时才值得考虑。"
+  },
+  "resizable-bar-sam": {
+    "motor": "系统",
+    "sintoma": "在使用 AMD 显卡的部分游戏中，性能略低于预期。",
+    "causa": "没有 Resizable BAR 时，CPU 每次只能看到 256 MB 显存。",
+    "solucion": "在 BIOS 中开启“Above 4G Decoding”和“Re-Size BAR”（AMD 称之为 Smart Access Memory）。AMD Software 会显示是否已启用。",
+    "antes_despues": "AMD 宣称最高 +16%，NVIDIA 宣称最高 +12%。TechPowerUp（22 款游戏，AMD）：在大量访问显存的游戏中最高约 6%。TechSpot（36 款游戏）：整体几乎没有变化；部分游戏反而下降。",
+    "lecciones": "RX 7600 配 Ryzen 5000 时请保持开启：它几乎总能带来一点提升，而且 AMD 在驱动中对其做过验证。"
+  },
+  "unity-incremental-gc": {
+    "juego": "Unity — 增量 GC（引擎）",
+    "sintoma": "在平均 FPS 不错的 Unity 游戏中，每隔几秒出现周期性卡顿。",
+    "causa": "垃圾回收器会暂停整个游戏来清理托管（C#）内存。",
+    "solucion": "开启增量 GC（Player Settings），把工作分摊到多个帧，并减少每帧分配。CoreCLR 和 Web 后端不支持。",
+    "antes_despues": "Unity 博客（测试项目）：没有增量 GC 时每隔几秒出现约 30 ms 的尖峰；开启后稳定 60 FPS。Unity 提醒它并不总是有益。",
+    "lecciones": "如果你用 Unity 做游戏，GV Optimizer 的 SDK 可以把 GC 标记为事件，看看它是否与卡顿同时出现。"
+  },
+  "ue-animation-budget": {
+    "juego": "Unreal Engine — Animation Budget Allocator（引擎）",
+    "sintoma": "屏幕上有很多动画角色时（人群、战斗），游戏线程负载飙升。",
+    "causa": "每个骨骼网格体每帧都要计算动画图；角色数量达到几十个时，CPU 开销不断累加。",
+    "solucion": "Animation Budget Allocator 插件为动画设定以毫秒计的预算，并动态降低次要角色的更新频率（带插值）。",
+    "antes_despues": "Epic 没有给出数据。一位论坛用户测得每次计算一个动画图约 800 µs（个例）。",
+    "lecciones": "对玩家来说，对应的设置是“人群密度”或“NPC 数量”。"
+  },
+  "steam-vulkan-precache": {
+    "juego": "Steam — Vulkan 着色器预缓存",
+    "motor": "系统（Steam / Fossilize）",
+    "sintoma": "Vulkan 游戏（以及 Linux/Proton 下）的编译卡顿。",
+    "causa": "游戏过程中编译管线。",
+    "solucion": "Steam 在后台下载并编译从其他玩家处收集的管线（Valve 的 Fossilize 库）。设置位于 Steam > 设置 > 着色器预缓存。",
+    "antes_despues": "没有数据：媒体称起初很少有游戏用上它，也有用户看不到效果。",
+    "lecciones": "在 Windows 上的 DX12 游戏中帮助不大；Vulkan 游戏建议保持开启。"
+  },
+  "advanced-shader-delivery-2026": {
+    "motor": "系统（DirectX 12）/ Unreal Engine 5.8",
+    "sintoma": "游戏、补丁或驱动是新的时候，出现着色器编译卡顿和“正在编译着色器”的等待。",
+    "causa": "每台电脑都要为自己的 GPU 和驱动编译着色器；最先玩的人总要经历编译。",
+    "solucion": "Advanced Shader Delivery 会随游戏下载一起提供已经为你的 GPU 和驱动编译好的着色器。需要 Windows 11 24H2+、游戏启用此功能，并且目前仅限 Xbox PC 应用中的游戏。NVIDIA 从 621.01 驱动开始支持；2026 年年中向 Radeon 开放，首批包括 Forza Horizon 6 等游戏。Unreal Engine 5.8 支持该功能。",
+    "antes_despues": "在我们找到的来源中没有独立数据。",
+    "lecciones": "保持 AMD 驱动为最新；如果游戏在 Xbox 应用中并支持该功能，它可能让你免去首次编译。"
+  }
+}

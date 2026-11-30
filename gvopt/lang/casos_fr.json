@@ -1,0 +1,259 @@
+{
+  "tlou1-shaders-2023": {
+    "juego": "The Last of Us Part I (PC)",
+    "motor": "Moteur maison (Naughty Dog)",
+    "sintoma": "Au lancement sur PC, le jeu passait longtemps à « construire les shaders » au premier démarrage, avec des plantages et des saccades si l'on jouait avant la fin. Sur AMD, certains shaders mettaient énormément de temps à charger.",
+    "causa": "Le jeu compile tous ses shaders pour votre GPU et votre pilote au premier lancement, et le processus était lent et gourmand en CPU.",
+    "solucion": "Le patch 1.0.5.0 (mai 2023) a réduit le temps de construction des shaders et amélioré les performances CPU et les temps de chargement sur AMD. AMD a publié le pilote Adrenalin 23.4.3 avec un correctif pour la compilation interminable dans ce jeu. Le patch force une reconstruction unique des shaders.",
+    "antes_despues": "Aucun chiffre officiel : Naughty Dog n'a pas publié de combien le temps de compilation a baissé.",
+    "lecciones": "Si un jeu compile ses shaders au démarrage, laissez-le terminer. Après un patch ou un nouveau pilote, il recompile : ce n'est pas de votre faute."
+  },
+  "tlou1-vram-8gb-2023": {
+    "juego": "The Last of Us Part I (PC) — test avec 8 Go de VRAM",
+    "motor": "Moteur maison (Naughty Dog)",
+    "sintoma": "Sur les cartes de 8 Go, fortes saccades et 1% low très bas avec les textures en Ultra, même quand le FPS moyen semblait acceptable.",
+    "causa": "En Ultra, le jeu utilisait plus de 12 Go de VRAM, même en 1080p ; comme cela ne tenait pas, les données débordaient vers la RAM système via le PCIe.",
+    "solucion": "Baisser la qualité des textures pour que l'utilisation tienne dans la VRAM. Le patch 1.0.5.0 a aussi amélioré les textures des niveaux Bas et Moyen, pour que les baisser se voie moins.",
+    "antes_despues": "Hardware Unboxed (via TechSpot), 1440p Ultra : RX 6800 (16 Go) à 77 FPS de moyenne contre 56 FPS pour la RTX 3070 (8 Go). Dans une scène exigeante, le 1% low était d'environ 20 FPS sur la RTX 3070 contre environ 80 sur la RX 6800. Écart entre 1% low et moyenne : 25 % sur la RX 6800 et 46 % sur la RTX 3070.",
+    "lecciones": "Votre RX 7600 a 8 Go : si GV Optimizer indique une VRAM au-dessus d'environ 7 Go avec des saccades, baissez les textures avant tout le reste."
+  },
+  "elden-ring-stutter-2022": {
+    "motor": "Moteur maison (FromSoftware)",
+    "sintoma": "Saccades fréquentes au lancement sur PC, même sur des machines puissantes, en voyant des effets ou des zones pour la première fois et en traversant des zones de chargement.",
+    "causa": "Compilation de shaders en cours de partie (DX12) et, à part, des à-coups de chargement de zones. Valve a déclaré à Digital Foundry que la compilation de pipelines n'expliquait pas la plupart des grosses saccades observées.",
+    "solucion": "Le patch du premier jour a ajouté un cache de shaders qui réduisait les saccades de compilation, mais pas celles de chargement de zones. Plus on jouait, plus le cache se remplissait et moins il y avait de saccades.",
+    "antes_despues": "Aucun chiffre : les sources décrivent une amélioration qualitative et des saccades encore présentes des mois plus tard.",
+    "lecciones": "Il existe deux types de saccades dans un même jeu : celles des shaders disparaissent en rejouant, celles du chargement de zones non."
+  },
+  "elden-ring-60fps-2022": {
+    "juego": "Elden Ring — limite de 60 FPS",
+    "motor": "Moteur maison (FromSoftware)",
+    "sintoma": "Le jeu ne dépasse jamais 60 FPS sur PC, même quand le GPU a de la marge ; sur un écran 165 Hz, il paraît moins fluide.",
+    "causa": "Une limite de 60 FPS imposée par le jeu (il force 60 Hz avec la V-Sync). Les forums disent que la logique est liée aux FPS, mais FromSoftware ne l'a pas confirmé.",
+    "solucion": "Aucune solution officielle. Des mods retirent la limite (PC Gamer a testé environ 90 FPS), avec un risque de bannissement en ligne et de bugs de logique.",
+    "antes_despues": "60 FPS fixes ; avec un mod, environ 90 FPS dans le test de PC Gamer (sans données de stabilité).",
+    "lecciones": "Si GV Optimizer montre des FPS bloqués à 60 et que le GPU n'est pas au maximum, la limite vient du jeu : un meilleur matériel n'y changera rien."
+  },
+  "hogwarts-legacy-2023": {
+    "sintoma": "Saccades constantes et chutes de FPS sur PC, surtout en se déplaçant dans le château et à Pré-au-Lard ; utilisation de VRAM très élevée avec le ray tracing.",
+    "causa": "Streaming de zones (traversal stutter), compilation de shaders et fuites de mémoire/VRAM. TechPowerUp a vu plus de 14 Go de VRAM avec le RT activé.",
+    "solucion": "Plusieurs patchs : celui de février mentionnait une « optimisation de la compilation des shaders » mais n'a pas supprimé les saccades ; mai a corrigé des fuites de mémoire ; le patch du 2 juin 2023 a minimisé le traversal stutter, amélioré la mémoire et résolu la fuite de VRAM.",
+    "antes_despues": "Aucun chiffre officiel ; la presse décrit des améliorations partielles patch après patch.",
+    "lecciones": "Si la VRAM augmente sans arrêt pendant la partie, c'est probablement une fuite du jeu : redémarrez-le et attendez le patch."
+  },
+  "forspoken-directstorage-2022": {
+    "juego": "Forspoken — DirectStorage (démo GDC)",
+    "sintoma": "Les temps de chargement des scènes dépendent du type de disque.",
+    "causa": "Le chargement est limité par les E/S et par le surcoût de l'API de fichiers classique (Win32).",
+    "solucion": "DirectStorage pour lire depuis le NVMe avec moins de surcoût CPU.",
+    "antes_despues": "Scène 2 : NVMe 1,9 s, SSD SATA 3,7 s, disque dur 21,5 s. Sur NVMe, Win32 2,1 s contre DirectStorage 1,9 s (les E/S sont passées de 2 862 à 4 829 Mo/s, mais le chargement a à peine baissé). Scène 1 : NVMe 2,2 s, SATA 4,6 s, HDD 24,6 s.",
+    "lecciones": "Le grand saut, c'est passer du disque dur au SSD, et du SATA au NVMe. DirectStorage seul apporte peu si le reste du chargement (décompression, logique) n'est pas optimisé."
+  },
+  "gta-online-carga-2021": {
+    "sintoma": "Chargements de plusieurs minutes pour entrer dans GTA Online, avec un cœur CPU à 100 % et le disque presque à l'arrêt.",
+    "causa": "Un joueur (t0st) a découvert que le jeu analysait un JSON d'environ 10 Mo avec un parseur qui parcourait toute la chaîne à chaque lecture, et vérifiait les doublons d'environ 63 000 objets par une recherche linéaire : un travail quadratique sur un seul thread.",
+    "solucion": "Mettre en cache la longueur de la chaîne du JSON et utiliser une table de hachage pour les doublons. Rockstar a confirmé le problème, intégré le correctif dans une mise à jour et versé une récompense de 10 000 $.",
+    "antes_despues": "Chargement passé d'environ 6 min à 1 min 50 s (−69,4 %) dans les tests publiés.",
+    "lecciones": "Si un chargement est lent avec un thread à 100 % et peu de lecture disque, le goulot est le code du jeu, pas votre disque. GV Optimizer le voit : thread au maximum + E/S faibles pendant la pause."
+  },
+  "ue5-pso-precaching": {
+    "juego": "Unreal Engine 5 (moteur) — PSO precaching",
+    "sintoma": "Saccades la première fois qu'un matériau ou un effet est dessiné dans les jeux UE en DX12.",
+    "causa": "En DX12/Vulkan, chaque combinaison de shader et d'état (PSO) est compilée dans le pilote ; si elle est créée au moment où elle sert, elle bloque l'image.",
+    "solucion": "Jusqu'à UE 5.2, Epic recommandait le « Bundled PSO Cache » (enregistrer les PSO en jouant et les livrer avec le jeu). Depuis la 5.2, le PSO precaching calcule les PSO possibles au chargement de chaque objet et les compile sur des threads d'arrière-plan. Il suppose que le cache du pilote existe.",
+    "antes_despues": "Aucun chiffre d'Epic. Un développeur sur le forum Unreal dit avoir supprimé environ 90 % des saccades de PSO en monde ouvert en préchargeant tous les modèles et effets dans une scène de démo (anecdotique).",
+    "lecciones": "C'est pour cela que les jeux UE5 « compilent les shaders » au menu : ne sautez pas cette étape. Si le processus s'appelle *-Win64-Shipping.exe, c'est de l'Unreal."
+  },
+  "fortnite-dx12-cache": {
+    "sintoma": "Fortes saccades et performances inférieures aux attentes en DX12, partie après partie.",
+    "causa": "Selon Epic, le client recompile les shaders DirectX encore et encore (cache du pilote endommagé ou invalide).",
+    "solucion": "Guide officiel d'Epic : jeu et lanceur fermés, supprimer le dossier DXCache du pilote (dans AppData\\Local, sous-dossier AMD ou NVIDIA). La partie suivante aura encore des saccades pendant la recompilation.",
+    "antes_despues": "Aucun chiffre.",
+    "lecciones": "Sur votre RX 7600, l'équivalent est « Réinitialiser le cache des shaders » dans AMD Software. Ne l'utilisez que si les saccades ne disparaissent pas en repassant dans les mêmes zones."
+  },
+  "callisto-protocol-2022": {
+    "sintoma": "Saccades constantes sur PC dès le lancement, même sur des machines haut de gamme.",
+    "causa": "Digital Foundry a constaté que le jeu ne précompilait pas ses shaders (inhabituel sous UE4), et qu'il était en plus limité par le CPU.",
+    "solucion": "Un patch le lendemain qui précompile les shaders (avec des saccades temporaires au menu la première fois) et un second patch qui a amélioré le cache de PSO.",
+    "antes_despues": "Digital Foundry : une saccade de 400 ms sur un Core i9-12900K devenait 750 ms sur un Ryzen 5 3600 (avant le patch). Après le patch, la presse dit que les saccades de shaders ont diminué mais que d'autres sont restées ; pas de chiffres ultérieurs.",
+    "lecciones": "La même saccade dure plus longtemps avec un CPU plus lent : la compilation des shaders est un travail CPU."
+  },
+  "jedi-survivor-2023": {
+    "sintoma": "FPS bas limités par le CPU et saccades en parcourant la carte, même avec une RTX 4090.",
+    "causa": "Coût CPU élevé sur le thread principal et chargement d'assets pendant les déplacements (traversal stutter).",
+    "solucion": "Une série de patchs : le premier a augmenté les FPS ; les suivants ont visé les FPS dans les scènes limitées par le CPU et les chutes ; le patch 9 a fortement réduit le traversal stutter sans le supprimer.",
+    "antes_despues": "Patch 1 : environ 13 % de FPS moyen en plus selon Digital Foundry ; avec plus de FPS, les saccades se remarquaient davantage par contraste. Pas de chiffres ultérieurs consolidés.",
+    "lecciones": "Augmenter le FPS moyen ne règle pas les saccades : il faut regarder le 1% low et le frametime, ce que mesure GV Optimizer."
+  },
+  "cyberpunk-smt-ryzen-2020": {
+    "juego": "Cyberpunk 2077 — SMT sur Ryzen",
+    "sintoma": "Sur les CPU Ryzen, le jeu n'utilisait que les cœurs physiques et laissait les threads SMT inutilisés ; FPS limités par le CPU.",
+    "causa": "Une vérification du moteur (héritée de la bibliothèque d'AMD) décidait du nombre de threads selon le fabricant du CPU.",
+    "solucion": "Le patch 1.05 a ajusté les threads pour les Ryzen 4 et 6 cœurs (ceux de 8 cœurs et plus sont restés inchangés). La communauté utilisait un « hex edit » de l'exécutable. Depuis la version 2.13, il existe une option SMT dans le menu du jeu.",
+    "antes_despues": "Overclock3D, Ryzen 6 cœurs/12 threads : 63,5 → 69,2 FPS (+9 %). Tom's Hardware, Ryzen 7 3700X avec le hex edit par-dessus la 1.05 : environ +11 % de moyenne et environ +20 % au 99e percentile. Sur les Ryzen de 12-16 cœurs, le hex edit pouvait dégrader les performances.",
+    "lecciones": "Votre 5700X3D a 8 cœurs : si un jeu propose une option SMT/threads, testez les deux avec GV Optimizer dans la même zone et comparez le 1% low."
+  },
+  "ratchet-directstorage-2023": {
+    "motor": "Insomniac Engine (portage Nixxes)",
+    "api": "DX12 + DirectStorage 1.2 (décompression GPU)",
+    "sintoma": "Au lancement, des performances bien pires que prévu sur GeForce RTX ; cela n'arrivait pas sur AMD.",
+    "causa": "Un bug lié à la décompression GPU de DirectStorage.",
+    "solucion": "Contournement des joueurs : supprimer les dstorage.dll pour revenir à la décompression par le CPU. Des tests plus récents sur du matériel neuf montrent des résultats presque identiques avec le GPU ou le CPU.",
+    "antes_despues": "Lancement : aucun chiffre officiel. Tom's Hardware avec une RTX 5090 (test ultérieur) : en 4K −0,95 % de moyenne et −8,48 % en 1% low avec la décompression GPU ; en 1440p +1,19 % / +5,26 % ; en 1080p +0,48 % / +11,11 %.",
+    "lecciones": "DirectStorage avec décompression GPU entre en concurrence avec le rendu pour le GPU. Ce cas ne concernait pas AMD, mais c'est un suspect à surveiller si les FPS chutent pendant le chargement des zones."
+  },
+  "spiderman2-directstorage-2025": {
+    "motor": "Insomniac Engine (portage Nixxes)",
+    "api": "DX12 + DirectStorage (décompression GPU)",
+    "sintoma": "Des performances inférieures aux attentes au lancement sur PC.",
+    "causa": "Selon les tests de la communauté, la décompression GPU de DirectStorage retirait des performances au rendu.",
+    "solucion": "Contournement : désactiver DirectStorage (supprimer ses DLL) pour décompresser sur le CPU. Nixxes a mis à jour DirectStorage en 1.2.3 dans le patch 5 ; nous n'avons trouvé aucune note officielle qui désactive la décompression GPU.",
+    "antes_despues": "Compusemble, RTX 4090 en 4K : +10 % de FPS avec DirectStorage désactivé. Sebastian Castellanos : +6 % en 1440p et +3 % en 1080p.",
+    "lecciones": "Avec le GPU à 100 %, tout travail supplémentaire sur le GPU (décompression, génération d'images) retire des FPS au rendu."
+  },
+  "stalker2-patch11-2024": {
+    "juego": "S.T.A.L.K.E.R. 2: Heart of Chornobyl — patch 1.1",
+    "sintoma": "FPS bas et irréguliers dans les zones avec beaucoup de PNJ (campements).",
+    "causa": "Coût CPU de la simulation des PNJ (A-Life) et du thread principal d'UE5.",
+    "solucion": "Patch 1.1 (décembre 2024, plus de 1 800 corrections) : améliorations des performances dans les zones peuplées et un correctif pour les RTX 30 avec la génération d'images FSR.",
+    "antes_despues": "Overclock3D : pas de gros gain de FPS moyen sur AMD ni sur NVIDIA ; dans une scène limitée par le CPU, le 1% low a augmenté de 12,8 %.",
+    "lecciones": "Quand un patch vise le CPU, l'amélioration apparaît dans le 1% low avant le FPS moyen."
+  },
+  "silent-hill-2-2024": {
+    "sintoma": "Saccades en parcourant la carte (traversal stutter) alors que le FPS moyen était stable.",
+    "causa": "Streaming des niveaux et des assets d'UE5 pendant les déplacements.",
+    "solucion": "Le patch 1.04 de Bloober Team disait réduire les saccades et ajoutait une nouvelle option susceptible d'aider. La communauté a publié des mods (21 Sacraments Patch, Stuttering Fix) qui modifient des réglages du moteur.",
+    "antes_despues": "Selon GameGPU, un patch de fans a augmenté le 0.1% low de 52 % (chiffre d'un tiers, non vérifié). Aucun chiffre officiel pour le patch 1.04.",
+    "lecciones": "Le traversal stutter d'UE5 ne se règle pas avec plus de GPU : il dépend du streaming et du CPU. Le NVMe et une distance d'affichage plus courte aident un peu."
+  },
+  "oblivion-remastered-2025": {
+    "sintoma": "Chutes de FPS et traversal stutter dans le monde ouvert, même sur du matériel haut de gamme. Digital Foundry l'a qualifié de l'un des jeux les moins performants qu'il ait testés.",
+    "causa": "Coût CPU élevé et streaming du monde ouvert avec UE5 par-dessus le moteur d'origine.",
+    "solucion": "Le patch 1.2 visait à réduire les saccades en monde ouvert ; résultats mitigés selon les joueurs. La communauté utilise le mod « Ultimate Engine Tweaks ». Bethesda a dit étudier l'arrivée sur PC d'optimisations de la version Switch 2.",
+    "antes_despues": "Aucun chiffre consolidé : certains médias voient une amélioration avec la 1.2, tandis que des joueurs Steam signalent une dégradation.",
+    "lecciones": "Un patch « moins de saccades » peut empirer les choses sur votre PC : mesurez avant et après avec GV Optimizer sur le même trajet."
+  },
+  "borderlands4-2025": {
+    "sintoma": "FPS bas et saccades au lancement ; après un patch de septembre, davantage de saccades pendant les premières minutes.",
+    "causa": "Compilation de shaders en arrière-plan pendant la partie après le patch, plus un coût général élevé d'UE5.",
+    "solucion": "Gearbox a demandé d'attendre environ 15 minutes en jouant que les shaders finissent de compiler. En décembre 2025, selon DSOGaming, la Profile-Guided Optimization (PGO) a été activée, avec plus de FPS et moins de saccades.",
+    "antes_despues": "Aucun chiffre indépendant. DSOGaming affirme qu'une RTX 5060 Ti 8 Go tourne mieux en Élevé après la PGO (non vérifié par un autre média).",
+    "lecciones": "Si les saccades se concentrent dans les premières minutes après un patch, patientez : c'est le cache qui se remplit. GV Optimizer regroupe les saccades par minute pour le voir."
+  },
+  "mh-wilds-vram-2025": {
+    "sintoma": "Saccades dues au streaming des textures, utilisation de VRAM élevée (pire sur les GPU de 8 Go) et chutes dans les camps.",
+    "causa": "Streaming de textures haute résolution, une estimation de VRAM dans le menu inférieure à l'utilisation réelle, et un bug de vérification des DLC qui coûtait des performances dans les camps.",
+    "solucion": "La Title Update 2 a revu l'utilisation de la VRAM et corrigé l'estimation. La Title Update 4 (déc. 2025) a supprimé une grande partie des saccades de streaming. Le patch 1.040.03.01 (janvier 2026) a réduit la VRAM, allégé le pack de textures HD et corrigé le bug des DLC.",
+    "antes_despues": "Pas de chiffres exacts dans les sources : les tests disent que les plus gros gains concernaient les GPU de 8 Go ; Digital Foundry a vu des textures pauvres dans certaines zones, même en Élevé, après la TU4.",
+    "lecciones": "Ne vous fiez pas à la jauge de VRAM du menu du jeu : GV Optimizer mesure la VRAM réelle du processus."
+  },
+  "batman-arkham-knight-2015": {
+    "sintoma": "Limité à 30 FPS, saccades en conduite et utilisation excessive de la VRAM. Warner a retiré le jeu de la vente sur PC.",
+    "causa": "Une limite de 30 FPS dans la configuration, un streaming lent du monde ouvert et une mauvaise gestion de la mémoire/VRAM.",
+    "solucion": "Remplacer Max_FPS=30 par une valeur élevée dans BmSystemSettings.ini (contournement). Le patch officiel a ajouté des options de FPS au-delà de 30, moins d'à-coups et des optimisations de RAM et de VRAM.",
+    "antes_despues": "Aucun chiffre : Tom's Hardware a constaté une caméra plus fluide après le patch ; Digital Foundry a dit qu'il n'y avait pas d'autres améliorations par rapport au patch intermédiaire.",
+    "lecciones": "Si un jeu est bloqué à 30 ou 60, vérifiez son fichier de configuration et la V-Sync avant d'accuser le matériel."
+  },
+  "dragons-dogma-2-2024": {
+    "sintoma": "FPS très bas dans les villes ; baisser la résolution n'aidait presque pas.",
+    "causa": "Capcom et ses développeurs l'ont attribué surtout au traitement de l'IA des PNJ : le CPU était le goulot.",
+    "solucion": "Plusieurs mises à jour ont réduit la charge CPU. Celle d'octobre 2024 a ajouté un mode d'économie CPU/PNJ et retiré Denuvo.",
+    "antes_despues": "Overclock3D : la première mise à jour a peu augmenté la moyenne mais beaucoup le 1er centile, avec des frametimes plus stables en ville. Après octobre, Automaton cite 50-60 FPS sur consoles et PC. Overclock3D n'obtenait toujours pas 60+ FPS constants en ville avec un i9-13900K.",
+    "lecciones": "Si baisser la résolution n'augmente pas les FPS, vous êtes limité par le CPU : exactement ce que détecte GV Optimizer avec un « thread le plus chargé » élevé et un GPU peu chargé."
+  },
+  "cities-skylines-2-2023": {
+    "sintoma": "FPS très bas sur des GPU puissants ; GPU à 100 % même en réglages bas.",
+    "causa": "Trop de géométrie : les LOD des citoyens manquaient et le culling des objets était faible (analyse de Tom's Hardware). Le studio a démenti que le problème venait des dents des citoyens.",
+    "solucion": "Patch 1.0.11f1 : LOD indépendant de la résolution de rendu, optimisations de la profondeur de champ, du brouillard et de l'illumination globale. Le hotfix 1.0.12f1 a réduit des textures de personnages inutilement grandes.",
+    "antes_despues": "Aucun chiffre officiel ; des joueurs Steam ont signalé une utilisation GPU plus faible après le patch.",
+    "lecciones": "Dans les jeux avec beaucoup d'objets, la profondeur de champ, le brouillard volumétrique et l'illumination globale sont les premiers réglages à baisser."
+  },
+  "starfield-threading-2023": {
+    "sintoma": "FPS bas limités par le CPU en ville et performances GPU inférieures aux attentes au lancement.",
+    "causa": "Un modèle de threads du moteur de rendu peu efficace et un coût GPU élevé.",
+    "solucion": "Patch 1.8.86 : nouveau modèle de threads du rendu (meilleure utilisation du CPU, surtout sur les machines haut de gamme) et optimisations GPU. Les patchs de 2024 ont continué d'améliorer les scènes limitées par le CPU.",
+    "antes_despues": "Digital Foundry a qualifié la bêta de « grand pas en avant ». MxBenchmarkPC : environ 10 FPS de plus qu'au lancement dans les scènes limitées par le GPU (patch 1.10.30). PCGH : grande amélioration à la limite CPU, mais les fluctuations et le traversal stutter persistent.",
+    "lecciones": "Mieux répartir les threads augmente les FPS sur les CPU à nombreux cœurs, mais ne règle pas le streaming."
+  },
+  "black-myth-wukong-2024": {
+    "sintoma": "Compilation de shaders très longue au premier lancement sur des CPU modestes ; saccades en jeu.",
+    "causa": "Compilation initiale des shaders gourmande en CPU ; certains shaders se compilent encore en jeu, plus des à-coups de streaming et de Lumen.",
+    "solucion": "Laisser la compilation initiale se terminer ; les saccades de shaders disparaissent au second passage. Baisser Lumen/l'illumination globale réduit le reste.",
+    "antes_despues": "PC Gamer : la première compilation a pris plus de 10 min sur un Core i5-9600K et moins de 1 min sur un Ryzen 9 9950X. DSOGaming : les saccades de shaders n'apparaissaient plus au second passage.",
+    "lecciones": "La compilation des shaders dépend du nombre de cœurs du CPU : votre 5700X3D à 8 cœurs la fait assez vite."
+  },
+  "ac-shadows-2025": {
+    "juego": "Assassin's Creed Shadows (exemple de bon portage)",
+    "sintoma": "Cas de référence : pas de saccades de shaders ni de traversal dans la plupart des tests.",
+    "causa": "Il précompile les shaders au premier lancement (rapidement) et ne recommence pas ; le monde ouvert se charge sans à-coups.",
+    "solucion": "Précompilation complète au démarrage + streaming bien budgété. Il inclut un benchmark avec un compteur de saccades.",
+    "antes_despues": "TechRadar : le compteur de saccades du benchmark a affiché zéro dans tous ses tests. PC Gamer : aucune saccade de shaders ni de traversal en plusieurs heures, mais un 1% low médiocre sur les petites configurations.",
+    "lecciones": "Si un jeu comme celui-ci saccade sur votre PC, soupçonnez votre système (pilote, cache corrompu, disque lent ou VRAM pleine) avant le jeu."
+  },
+  "dead-space-remake-2023": {
+    "sintoma": "Pics de frametime en ouvrant des portes ou en franchissant des limites invisibles entre zones, avec des FPS élevés et stables le reste du temps.",
+    "causa": "Chargement de la zone suivante au franchissement de la limite (traversal stutter), décrit comme limité par le CPU pendant le streaming.",
+    "solucion": "Nous n'avons trouvé aucune note officielle qui le corrige ; des joueurs disent que les patchs n'ont pas changé son intensité.",
+    "antes_despues": "Aucune donnée : seulement des témoignages sur le forum d'EA.",
+    "lecciones": "Une saccade qui survient toujours au même endroit (une porte) et se répète quand on revient, c'est du streaming, pas des shaders."
+  },
+  "spiderman-remastered-rt-cpu-2022": {
+    "juego": "Marvel's Spider-Man Remastered (PC) — ray tracing et CPU",
+    "motor": "Insomniac Engine (portage Nixxes)",
+    "sintoma": "FPS limités par le CPU en activant le ray tracing, alors que le GPU a de la marge.",
+    "causa": "Avec le RT, le CPU gère la structure BVH de la scène (beaucoup plus de trafic PCIe) en plus du streaming de la ville.",
+    "solucion": "Désactiver les reflets RT ou réduire leur distance d'objets/géométrie ; sur des CPU puissants, le coût est moindre.",
+    "antes_despues": "DSOGaming : avec le RT, son CPU donnait 64 FPS de moyenne (minimum 57) ; sans RT, toujours plus de 100 FPS. CapFrameX a observé environ 5 fois plus de trafic PCIe avec le RT.",
+    "lecciones": "Le ray tracing ne coûte pas que du GPU : il coûte aussi du CPU. Si, en activant le RT, l'utilisation du GPU baisse et qu'un thread monte, c'est le RT qui vous rend limité par le CPU."
+  },
+  "windows-vbs-hvci": {
+    "juego": "Windows 11 — VBS / HVCI (intégrité de la mémoire)",
+    "motor": "Système",
+    "sintoma": "Un peu moins de FPS en général, surtout dans les jeux limités par le CPU.",
+    "causa": "La sécurité basée sur la virtualisation et l'intégrité de la mémoire ajoutent un coût à certaines opérations du noyau.",
+    "solucion": "C'est une protection de sécurité : ne la désactivez pas à l'aveugle. Si vous essayez, comparez avec GV Optimizer dans la même scène et décidez. Sécurité Windows > Sécurité de l'appareil > Isolation du noyau.",
+    "antes_despues": "Tom's Hardware (2021, Intel 11e gén.) : environ 5 % en moyenne, 7 % au maximum dans un jeu. Nouveau test de Tom's : jusqu'à 10 %, même avec une RTX 4090. PCWorld n'a pas vu de chute drastique ; Digital Trends environ 3 %.",
+    "lecciones": "Un petit gain en échange de moins de sécurité. Ne vaut la peine d'y réfléchir que si vous êtes très limité par le CPU."
+  },
+  "resizable-bar-sam": {
+    "motor": "Système",
+    "sintoma": "Des performances un peu inférieures aux attentes dans certains jeux avec un GPU AMD.",
+    "causa": "Sans Resizable BAR, le CPU ne voit que 256 Mo de VRAM à la fois.",
+    "solucion": "Activer « Above 4G Decoding » et « Re-Size BAR » dans le BIOS (AMD l'appelle Smart Access Memory). AMD Software indique s'il est actif.",
+    "antes_despues": "AMD promettait jusqu'à +16 % et NVIDIA jusqu'à +12 %. TechPowerUp (22 jeux, AMD) : jusqu'à environ 6 % dans les jeux qui accèdent beaucoup à la VRAM. TechSpot (36 jeux) : globalement presque aucun changement ; certains jeux perdent.",
+    "lecciones": "Avec une RX 7600 et un Ryzen 5000, laissez-le activé : il apporte presque toujours un petit plus et AMD le valide dans ses pilotes."
+  },
+  "unity-incremental-gc": {
+    "juego": "Unity — GC incrémental (moteur)",
+    "sintoma": "Saccades périodiques toutes les quelques secondes dans un jeu Unity au FPS moyen correct.",
+    "causa": "Le ramasse-miettes arrête tout le jeu pour nettoyer la mémoire managée (C#).",
+    "solucion": "Activer le GC incrémental (Player Settings), qui répartit le travail sur plusieurs images, et réduire les allocations par image. Les backends CoreCLR et Web ne le prennent pas en charge.",
+    "antes_despues": "Blog Unity (projet de test) : des pics d'environ 30 ms toutes les quelques secondes sans GC incrémental ; avec, 60 FPS constants. Unity prévient que ce n'est pas toujours bénéfique.",
+    "lecciones": "Si vous développez sous Unity, le SDK de GV Optimizer peut marquer le GC comme événement pour voir s'il coïncide avec les saccades."
+  },
+  "ue-animation-budget": {
+    "juego": "Unreal Engine — Animation Budget Allocator (moteur)",
+    "sintoma": "Le thread de jeu s'emballe avec beaucoup de personnages animés à l'écran (foules, batailles).",
+    "causa": "Chaque maillage squelettique évalue son graphe d'animation à chaque image ; avec des dizaines de personnages, le coût CPU s'accumule.",
+    "solucion": "Le plugin Animation Budget Allocator fixe un budget en ms pour l'animation et réduit dynamiquement la fréquence de mise à jour (avec interpolation) des personnages les moins importants.",
+    "antes_despues": "Aucun chiffre d'Epic. Un utilisateur du forum a mesuré environ 800 µs par évaluation d'un graphe d'animation (anecdotique).",
+    "lecciones": "Côté joueur, le réglage équivalent est « densité de foule » ou « nombre de PNJ »."
+  },
+  "steam-vulkan-precache": {
+    "juego": "Steam — pré-cache des shaders Vulkan",
+    "motor": "Système (Steam / Fossilize)",
+    "sintoma": "Saccades de compilation dans les jeux Vulkan (et sous Linux/Proton).",
+    "causa": "Compilation des pipelines pendant la partie.",
+    "solucion": "Steam télécharge et compile en arrière-plan des pipelines collectés auprès d'autres joueurs (bibliothèque Fossilize de Valve). Réglage dans Steam > Paramètres > Pré-cache des shaders.",
+    "antes_despues": "Aucun chiffre : les médias disent qu'au début peu de jeux en profitaient, et certains joueurs ne voient aucun effet.",
+    "lecciones": "Sous Windows avec DX12, cela aide peu ; pour les jeux Vulkan, mieux vaut le laisser activé."
+  },
+  "advanced-shader-delivery-2026": {
+    "motor": "Système (DirectX 12) / Unreal Engine 5.8",
+    "sintoma": "Saccades de compilation de shaders et attentes « compilation des shaders » quand un jeu, un patch ou un pilote est nouveau.",
+    "causa": "Chaque PC compile les shaders pour son GPU et son pilote ; le premier à jouer subit toujours la compilation.",
+    "solucion": "Advanced Shader Delivery livre avec le téléchargement du jeu des shaders déjà compilés pour votre GPU et votre pilote. Il faut Windows 11 24H2+, que le jeu l'active et, pour l'instant, des jeux de l'application Xbox pour PC. NVIDIA le prend en charge depuis le pilote 621.01 ; il a été ouvert aux Radeon à la mi-2026 avec des jeux comme Forza Horizon 6. Unreal Engine 5.8 le prend en charge.",
+    "antes_despues": "Aucun chiffre indépendant dans les sources trouvées.",
+    "lecciones": "Gardez le pilote AMD à jour et, si le jeu est sur l'application Xbox et le prend en charge, il peut vous épargner la compilation initiale."
+  }
+}
